@@ -1,0 +1,60 @@
+---
+import { Font } from "astro:assets";
+import BookCard from "./BookCard.astro";
+
+export interface Props {
+  title: string;
+  color?: string;
+}
+
+const { title } = Astro.props;
+---
+
+<script>
+  function onBookClick() {
+    window.dispatchEvent(new CustomEvent("book:open"));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("book")?.addEventListener("click", onBookClick);
+  });
+</script>
+
+
+
+<Font cssVariable="--font-secondary" preload />
+<div class="wrapper">
+  <button id="book">
+    <h3> { title } </h3>
+  </button>
+
+  <BookCard />
+</div>
+
+<style lang="scss">
+  .wrapper {
+    display: inline-block;
+
+    position: absolute;
+    top: 14%;
+    left: 36%;
+    z-index: 999;
+
+    #book {
+      border: 0;
+      width: 1.25rem;
+      max-height: 6.8125rem;
+      background-color: #FF79CC;
+      padding: 0.375rem;
+
+      h3 {
+        color: #000000;
+        font-size: 0.375rem;
+        font-family: var(--font-secondary);
+        writing-mode: vertical-rl;
+        text-transform: uppercase;
+        margin: 0 auto;
+      }
+    }
+  }
+</style>

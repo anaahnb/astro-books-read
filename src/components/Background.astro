@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import pathImage from '/src/assets/background.jpg'
+import BookCard from './BookCard.astro';
+import Book from './Book.astro';
+---
+
+<main>
+  <div class="container">
+    <Image
+      src={pathImage}
+      alt='Estação de trabalho com mesa branca fixada na parede, gaveteiro suspenso, cadeira metalizada, luminária de mesa e estantes com poucos livros, em um ambiente claro e organizado.'
+      class="backgroundImage" />
+    <Book title="Algumas garotas são assim" />
+  </div>
+</main>
+
+<style>
+  .container {
+    position: relative;
+    display: inline-block;
+  }
+
+	.backgroundImage {
+		width: 100vw;
+		height: 100vh;
+	}
+</style>
